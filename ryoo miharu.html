@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Banned And Unbanned</title>
+  <style>
+    :root {
+      --button-gap: 30px;
+      --button-font-size: 22px;
+      --button-padding: 15px 30px;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: url("ryoo.jpg") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--button-gap);
+      width: 100%;
+      height: 100%;
+      position: relative;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    button {
+      padding: var(--button-padding);
+      font-size: var(--button-font-size);
+      font-weight: bold;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid #222;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+      min-width: 200px;
+      max-width: 90%;
+      box-shadow: 0 0 8px rgba(0,0,0,0.5);
+    }
+
+    button:hover {
+      background: rgba(0, 0, 0, 0.8);
+      transform: scale(1.03);
+      box-shadow: 0 0 12px rgba(0,0,0,0.6);
+    }
+
+    .copyMessage {
+      position: absolute;
+      bottom: 25px;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(0,0,0,0.7);
+      padding: 10px 20px;
+      border-radius: 8px;
+      display: none;
+      animation: fadeInOut 2.5s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% {opacity: 0;}
+      10% {opacity: 1;}
+      80% {opacity: 1;}
+      100% {opacity: 0;}
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 10px;
+      color: #fff;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .tutorial {
+      background: rgba(0,0,0,0.65);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .tutorial h1 {
+      color: #ffcc00;
+      margin-bottom: 15px;
+      text-shadow: 0 0 6px #000;
+    }
+    .tutorial p {
+      color: #fff;
+      font-size: 16px;
+      max-width: 600px;
+      margin-bottom: 10px;
+    }
+
+    /* Biar UI tetap aman di HP */
+    @media (max-width: 480px) {
+      :root {
+        --button-font-size: 18px;
+        --button-padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman Utama -->
+  <div id="mainPage" class="page active">
+    <button onclick="goToPage('bannedPage')">Banned</button>
+    <button onclick="goToPage('unbannedPage')">Unbanned</button>
+    <button onclick="goToPage('supportPage')">Support</button>
+    <button onclick="goToPage('tutorialPage')">Tutorial</button>
+    <div class="footer">Semoga Work Aminn! By Ryoo</div>
+  </div>
+
+  <!-- Halaman Banned -->
+  <div id="bannedPage" class="page">
+    <button onclick="copyText(`¡Hola, administradores de WhatsApp! Me presento. Me llamo [Ryoo]. Les escribo por un problema. Tengo problemas para registrar mi número de WhatsApp y cada vez que intento iniciar sesion me aparece el mensaje No se puede iniciar sesión. Me gustaría poder iniciar sesión con este número [+62xxx] sin que me aparezca el error No se puede iniciar sesión. Gracias por usar WhatsApp.
+Method Unbanned By Ryoo🥶`)">Banned V1</button>
+    <button onclick="copyText(`Hello WhatsApp. Please unblock this number. Please, I really need this number for my business. Please do this again, thanks for WhatsApp. My number is in support, someone requested my code by mistake, my number is used for conversation with my family members. Please reset my verification code via Call And Sms. My Number is +62xxx.
+Thanks in advance Support Team at WhatsApp.
+Please remove my number from the block.
+Method Unbanned By Ryoo🥶`)">Banned V2</button>
+    <button class="back-btn" onclick="goToPage('mainPage')">Back</button>
+    <div class="copyMessage"></div>
+  </div>
+
+  <!-- Halaman Unbanned -->
+  <div id="unbannedPage" class="page">
+    <button onclick="copyText(`Kepada Tim WhatsApp,
+Saya ingin mengajukan banding atas pemblokiran permanen pada akun WhatsApp saya. Saya yakin tidak melakukan pelanggaran yang melanggar https://www.whatsapp.com/legal/updates/terms-of-service.
+Nomor WhatsApp saya: +62xxx
+Jika memang terdapat aktivitas yang mencurigakan atau pelanggaran dari pihak saya, saya mohon penjelasan lebih lanjut agar saya dapat memahaminya dan tidak mengulanginya di masa mendatang.
+Saya memohon dengan hormat agar akun saya dapat dipulihkan, karena saya sangat bergantung pada WhatsApp untuk komunikasi pribadi dan pekerjaan.
+Atas perhatian dan bantuannya, saya ucapkan terima kasih.
+Method Unbanned By Ryoo🥶`)">Unbanned V1</button>
+    <button onclick="copyText(`Здравствуйте WhatsApp, я хозяин номера +62xxx. Мой номер был заблокирован, потому что это было обнаружено системой, но я не сделал ничего плохого. Я только использую WhatsApp для чата с друзьями и школы. Почему мой номер заблокирован? Пожалуйста, удалите этот блок и снова откройте мой номер, потому что мне это нужно для учебы. Я прошу вас открыть его как можно скорее. Спасибо.
+Method Unbanned By Ryoo🥶`)">Unbanned V2</button>
+    <button class="back-btn" onclick="goToPage('mainPage')">Back</button>
+    <div class="copyMessage"></div>
+  </div>
+
+  <!-- Halaman Support -->
+  <div id="supportPage" class="page">
+    <button onclick="window.open('https://wa.me/6283851546002','_blank')">WhatsApp</button>
+    <button onclick="window.open('https://t.me/Senseiryoo','_blank')">Telegram</button>
+    <button class="back-btn" onclick="goToPage('mainPage')">Back</button>
+  </div>
+
+  <!-- Halaman Tutorial -->
+  <div id="tutorialPage" class="page tutorial">
+    <h1>Tutorial Penggunaan</h1>
+    <p>- Pilih menu <b>Banned</b> atau <b>Unbanned</b> lalu klik tombol untuk menyalin teks.</p>
+    <p>- Gunakan tombol <b>Support</b> untuk kontak via WhatsApp atau Telegram.</p>
+    <button class="back-btn" onclick="goToPage('mainPage')">Back</button>
+  </div>
+
+  <script>
+    function goToPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showCopyMessage("Salin Selesai Tuan");
+      });
+    }
+
+    function showCopyMessage(msg) {
+      const activePage = document.querySelector(".page.active");
+      const messageDiv = activePage.querySelector(".copyMessage");
+      if (!messageDiv) return;
+      messageDiv.innerText = msg;
+      messageDiv.style.display = "block";
+
+      messageDiv.style.animation = "none";
+      messageDiv.offsetHeight;
+      messageDiv.style.animation = null;
+
+      setTimeout(() => {
+        messageDiv.style.display = "none";
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
